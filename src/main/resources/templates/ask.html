@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Title</title>
+</head>
+<body>
+<div th:each="chat : ${chats}">
+    <p th:text="${chat.question}"></p>
+    <p th:text="${chat.answer}"></p>
+</div>
+<form action="/ask" method="get">
+    <label for="prompt">Skriv din fråga:</label>
+    <input id="prompt" type="text" name="prompt">
+    <button type="submit">Skicka</button>
+</form>
+
+<!-- AI-genererad kod, bara för att scrolla längst ner på sidan -->
+<script>
+    window.addEventListener("load", function () {
+        window.scrollTo(0, document.body.scrollHeight);
+    });
+</script>
+
+</body>
+</html>
